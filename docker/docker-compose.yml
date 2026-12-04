@@ -1,0 +1,23 @@
+name: opencode-desktop
+
+services:
+  desktop:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: opencode-desktop:latest
+    container_name: opencode-desktop
+    environment:
+      VNC_PASSWORD: "opencode"
+      VNC_DISPLAY: ":1"
+      VNC_PORT: "5901"
+      NOVNC_PORT: "6080"
+      VNC_WIDTH: "1280"
+      VNC_HEIGHT: "800"
+    ports:
+      - "5901:5901"
+      - "6080:6080"
+    volumes:
+      - ../screenshots:/screenshots
+    shm_size: "1gb"
+    restart: unless-stopped
